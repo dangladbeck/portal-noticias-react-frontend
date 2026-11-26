@@ -1,9 +1,12 @@
 import { useLocation } from "react-router";
 import MenuAdm from "../components/MenuAdm";
-import useNoticia from "../hooks/useNoticia";
+import useNoticia from "../hooks/useNoticia_pg";
 import { useEffect } from "react";
+import useLogin from "../hooks/useLogin_pg";
 
 function TelaCadastroNoticia() {
+    const {verificarUsuarioLogado} = useLogin();
+
     const {
         id, setId,
         titulo, setTitulo,
@@ -17,6 +20,8 @@ function TelaCadastroNoticia() {
     const location = useLocation();
     const noticia = location.state?.noticia;
     useEffect(() => { // executado no carregamento da página
+        verificarUsuarioLogado();
+
         if (noticia) {
             setId(noticia.id);
             setTitulo(noticia.titulo)
@@ -26,7 +31,9 @@ function TelaCadastroNoticia() {
         else {
             setId("");
             setTitulo("");
-            setData("");
+            let today = new Date().getDate();
+            //var date = today.getDate().toISOString().substring(0,10);
+            setData(today.toString());
             setConteudo("");
         }
     }, [noticia]);
@@ -37,7 +44,7 @@ function TelaCadastroNoticia() {
             <h1>{noticia ? "Tela de Alteração de Notícia" : "Tela de Cadastro de Notícia"}</h1>
             <main id="conteudoPrincipal">
                 <div id="divMensagem" role="alert">{mensagem}</div>
-                <form id="formCadastroAdm" onSubmit={(event) => {
+                <form id="formCadastroNoticia" onSubmit={(event) => {
                     noticia ? alterarNoticia(event, noticia.id) : cadastrarNoticia(event);
                 }}>
                     <div>

@@ -54,20 +54,41 @@ function useAdministrador() {
             console.log(error);
             setMensagem("Erro ao listar administradores : " + error);
             return [];
+        }        
+    }
+
+    async function excluirAdministrador(id:string) {
+        try {
+            const resposta = await axios.delete(API + "/" + id);
+            setMensagem(resposta.data.mensagem);
+        } catch (error) {
+            console.log(error);
+            setMensagem("Erro ao excluir administrador : " + error);
         }
         
-    }
-
-    function excluirAdministrador(id:string) {
-        const listaAdministradores = buscarAdministradores();
+        
+        /*const listaAdministradores = buscarAdministradores();
         const novaLista = listaAdministradores.filter((adm) => adm.id != id);
-        localStorage.setItem("listaAdministradores", JSON.stringify(novaLista));
+        localStorage.setItem("listaAdministradores", JSON.stringify(novaLista));*/
     }
 
-    function alterarAdministrador(event:React.SubmitEvent<HTMLFormElement>, id:string) {
+    async function alterarAdministrador(event:React.SubmitEvent<HTMLFormElement>, id:string) {
         event.preventDefault();
 
-        const listaAdministradores = buscarAdministradores();
+        try {
+            const resposta = await axios.put(API + "/" + id, {nome, email, senha});
+            setMensagem(resposta.data.mensagem);
+            setTimeout(() => {
+                navigate("/telaListaAdm");
+            }, 2000);
+        } catch (error) {
+            console.log(error);
+            setMensagem("Erro ao alterar administradores : " + error);
+        }
+
+
+
+        /*const listaAdministradores = buscarAdministradores();
         const novaLista = listaAdministradores.map((adm) => {
             if (adm.id == id) {
                 return {id, nome, email, senha};
@@ -78,7 +99,7 @@ function useAdministrador() {
         setMensagem("Administrador atualizado com sucesso!");
         setTimeout(() => {
             navigate("/telaListaAdm");
-        }, 2000);
+        }, 2000);*/
     }
     
     return ({

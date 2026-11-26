@@ -46,7 +46,9 @@ function TelaListaAdm() {
                                         const confirmar = window.confirm("Excluir administrador " + adm.nome + "?");
                                         if (confirmar) {
                                             excluirAdministrador(adm.id);
-                                            setListaAdministadores(buscarAdministradores());
+                                            buscarAdministradores().then((dados:Administrador[]) => {
+                                                setListaAdministadores(dados);
+                                            });
                                         }
                                     }}>Excluir</button>
                                 </td>
